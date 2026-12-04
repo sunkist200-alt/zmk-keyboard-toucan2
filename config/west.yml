@@ -24,5 +24,7 @@ manifest:
     - name: zmk-input-zoom
       remote: beekeeb
       revision: main
+    - name: zmk-helpers
+      remote: urob
   self:
     path: config
