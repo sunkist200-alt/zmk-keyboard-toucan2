@@ -27,7 +27,7 @@ manifest:
     - name: zmk-helpers
       remote: urob
       revision: main
-    - name: zmk-nodefree-config
+    - name: zmk-helpers
       remote: urob
       revision: main
   self:
