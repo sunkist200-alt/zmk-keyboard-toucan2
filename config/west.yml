@@ -24,10 +24,10 @@ manifest:
     - name: zmk-input-zoom
       remote: beekeeb
       revision: main
-    - name: zmk-nodefree-config
+    - name: zmk-helpers
       remote: urob
       revision: main
-    - name: zmk-helpers
+    - name: zmk-nodefree-config
       remote: urob
       revision: main
   self:
