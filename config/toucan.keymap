@@ -2,6 +2,7 @@
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/pointing.h>
+#include "includes/behaviours_homerow_mods.dtsi"
 
 #define BASE 0
 #define NAV  1
@@ -25,13 +26,14 @@
             display-name = "BASE";
             bindings = <
 &kp TAB    &kp Q           &kp W           &kp F               &kp P  &kp B                   &kp J           &kp L      &kp U      &kp Y    &kp DEL   &kp BSPC
-&kp LCTRL  &mt LEFT_WIN A  &mt LEFT_ALT R  &mt LEFT_CONTROL S  &kp T  &kp G                   &kp M           &kp N      &kp E      &kp I    &kp O     &kp SLASH
+&kp LCTRL  &hm_l LEFT_WIN A  &hm_l LEFT_ALT R  &hm_l LEFT_CONTROL S  &kp T  &kp G                   &kp M           &kp N      &kp E      &kp I    &kp O     &kp SLASH
 &kp LSHFT  &kp Z           &kp X           &kp C               &kp D  &kp V                   &kp K           &kp H      &kp COMMA  &kp DOT  &kp SEMI  &kp BACKSLASH
                                            &kp LGUI            &mo 2  &mt LEFT_CONTROL RET    &kp LEFT_SHIFT  &kp SPACE  &mo 1
             >;
         };
 
         symbol {
+            display-name = "SYM";
             bindings = <
 &kp TILDE  &kp GRAVE      &kp LESS_THAN  &kp GREATER_THAN  &kp DOUBLE_QUOTES  &kp SQT          &kp LS(AMPS)   &kp LS(UNDER)  &kp LBKT      &kp RBKT      &kp LS(PRCNT)  &trans
 &kp TAB    &kp LS(EXCL)   &kp MINUS      &kp LS(PLUS)      &kp EQUAL          &kp RS(POUND)    &kp LS(PIPE)   &kp LS(QMARK)  &kp LS(LPAR)  &kp LS(RPAR)  &kp LS(COLON)  &kp LS(COLON)
@@ -41,6 +43,7 @@
         };
 
         NavNum {
+            display-name = "NAV";
             bindings = <
 &studio_unlock  &trans  &kp PG_UP  &kp UP    &kp HOME   &trans    &trans  &kp N7         &kp N8  &kp N9  &trans   &trans
 &trans          &trans  &kp LEFT   &kp DOWN  &kp RIGHT  &trans    &trans  &kp N4         &kp N5  &kp N6  &kp RET  &trans
