@@ -12,7 +12,7 @@ manifest:
       url-base: https://github.com/urob
   projects:
     - name: zmk
-      remote: urob
+      remote: zmkfirmware
       import: app/west.yml
       revision: main
     - name: zmk-rgbled-widget
