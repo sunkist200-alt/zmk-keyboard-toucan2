@@ -33,10 +33,10 @@
 
         symbol {
             bindings = <
-&kp TILDE  &kp GRAVE      &kp LESS_THAN  &kp GREATER_THAN  &kp DOUBLE_QUOTES  &kp SQT          &kp LS(AMPS)   &kp LS(UNDER)  &kp LBKT      &kp RBKT      &kp LS(PRCNT)  &kp
+&kp TILDE  &kp GRAVE      &kp LESS_THAN  &kp GREATER_THAN  &kp DOUBLE_QUOTES  &kp SQT          &kp LS(AMPS)   &kp LS(UNDER)  &kp LBKT      &kp RBKT      &kp LS(PRCNT)  &trans
 &kp TAB    &kp LS(EXCL)   &kp MINUS      &kp LS(PLUS)      &kp EQUAL          &kp RS(POUND)    &kp LS(PIPE)   &kp LS(QMARK)  &kp LS(LPAR)  &kp LS(RPAR)  &kp LS(COLON)  &kp LS(COLON)
-&kp        &kp LS(CARET)  &kp FSLH       &kp LS(STAR)      &kp BSLH           &kp LS(DLLR)     &kp LS(TILDE)  &kp            &kp LS(LBRC)  &kp LS(RBRC)  &kp LS(AT)     &kp FSLH
-                                         &kp               &kp                &kp              &kp            &kp            &kp
+&none      &kp LS(CARET)  &kp FSLH       &kp LS(STAR)      &kp BSLH           &kp LS(DLLR)     &kp LS(TILDE)  &trans         &kp LS(LBRC)  &kp LS(RBRC)  &kp LS(AT)     &kp FSLH
+                                         &trans            &trans             &trans           &trans         &trans         &trans
             >;
         };
 
