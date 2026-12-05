@@ -27,8 +27,5 @@ manifest:
     - name: zmk-helpers
       remote: urob
       revision: main
-    - name: zmk-helpers
-      remote: urob
-      revision: main
   self:
     path: config
