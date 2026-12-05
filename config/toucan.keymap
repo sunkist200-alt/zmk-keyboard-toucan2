@@ -24,10 +24,10 @@
         base {
             display-name = "BASE";
             bindings = <
-&kp TAB    &kp Q           &kp W           &kp F               &kp P  &kp B      &kp J           &kp L      &kp U      &kp Y    &kp DEL   &kp BSPC
-&kp LCTRL  &mt LEFT_WIN A  &mt LEFT_ALT R  &mt LEFT_CONTROL S  &kp T  &kp G      &kp M           &kp N      &kp E      &kp I    &kp O     &kp SLASH
-&kp LSHFT  &kp Z           &kp X           &kp C               &kp D  &kp V      &kp K           &kp H      &kp COMMA  &kp DOT  &kp SEMI  &kp BACKSLASH
-                                           &kp LGUI            &mo 2  &kp RET    &kp LEFT_SHIFT  &kp SPACE  &mo 1
+&kp TAB    &kp Q           &kp W           &kp F               &kp P  &kp B                   &kp J           &kp L      &kp U      &kp Y    &kp DEL   &kp BSPC
+&kp LCTRL  &mt LEFT_WIN A  &mt LEFT_ALT R  &mt LEFT_CONTROL S  &kp T  &kp G                   &kp M           &kp N      &kp E      &kp I    &kp O     &kp SLASH
+&kp LSHFT  &kp Z           &kp X           &kp C               &kp D  &kp V                   &kp K           &kp H      &kp COMMA  &kp DOT  &kp SEMI  &kp BACKSLASH
+                                           &kp LGUI            &mo 2  &mt LEFT_CONTROL RET    &kp LEFT_SHIFT  &kp SPACE  &mo 1
             >;
         };
 
@@ -42,10 +42,10 @@
 
         NavNum {
             bindings = <
-&trans  &trans  &kp PG_UP  &kp UP    &kp HOME   &trans    &trans  &kp N7  &kp N8  &kp N9  &trans   &trans
-&trans  &trans  &kp LEFT   &kp DOWN  &kp RIGHT  &trans    &trans  &kp N4  &kp N5  &kp N6  &kp RET  &trans
-&trans  &trans  &kp PG_DN  &trans    &kp END    &trans    &kp N0  &kp N1  &kp N2  &kp N3  &kp DOT  &kp EQUAL
-                           &trans    &trans     &trans    &trans  &trans  &trans
+&studio_unlock  &trans  &kp PG_UP  &kp UP    &kp HOME   &trans    &trans  &kp N7         &kp N8  &kp N9  &trans   &trans
+&trans          &trans  &kp LEFT   &kp DOWN  &kp RIGHT  &trans    &trans  &kp N4         &kp N5  &kp N6  &kp RET  &trans
+&trans          &trans  &kp PG_DN  &trans    &kp END    &trans    &kp N0  &kp N1         &kp N2  &kp N3  &kp DOT  &kp EQUAL
+                                   &trans    &trans     &trans    &trans  &kp BACKSPACE  &trans
             >;
         };
 
