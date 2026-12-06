@@ -49,10 +49,10 @@
         base {
             display-name = "BASE";
             bindings = <
-&kp ESCAPE  &kp Q             &kp W             &kp F                 &kp P  &kp B                   &kp J           &kp L        &kp U                  &kp Y              &kp DEL   &kp BSPC
-&kp TAB     &hm_l LEFT_WIN A  &hm_l LEFT_ALT R  &hm_l LEFT_CONTROL S  &kp T  &kp G                   &kp M           &kp N        &hm_r RIGHT_CONTROL E  &hm_r RIGHT_ALT I  &kp O     &kp SLASH
-&kp LSHFT   &kp Z             &kp X             &kp C                 &kp D  &kp V                   &kp K           &kp H        &kp COMMA              &kp DOT            &kp SEMI  &kp BACKSLASH
-                                                &lt_num_word NUM NUM  &mo 2  &mt LEFT_CONTROL RET    &kp LEFT_SHIFT  &hm_r 1 SPACE  &mo 1
+&kp ESCAPE  &kp Q             &kp W             &kp F                 &kp P  &kp B                   &kp J           &kp L            &kp U                  &kp Y              &kp DEL   &kp BSPC
+&kp TAB     &hm_l LEFT_WIN A  &hm_l LEFT_ALT R  &hm_l LEFT_CONTROL S  &kp T  &kp G                   &kp M           &kp N            &hm_r RIGHT_CONTROL E  &hm_r RIGHT_ALT I  &kp O     &kp SLASH
+&kp LSHFT   &kp Z             &kp X             &kp C                 &kp D  &kp V                   &kp K           &kp H            &kp COMMA              &kp DOT            &kp SEMI  &kp BACKSLASH
+                                                &lt_num_word NUM NUM  &mo 2  &mt LEFT_CONTROL RET    &kp LEFT_SHIFT  hm_lt_r 1 SPACE  &mo 1
             >;
         };
 
