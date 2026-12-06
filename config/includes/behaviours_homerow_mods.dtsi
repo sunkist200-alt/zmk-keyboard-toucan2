@@ -47,6 +47,22 @@
             hold-trigger-on-release;
         };
 
+        // Positional layer-tap for the right hand
+        // Usage: &hm_lt_r 1 SPACE   (hold = layer 1, tap = SPACE)
+        hm_lt_r: homerow_layer_tap_right {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            bindings = <&mo>, <&kp>;
+
+            flavor = "balanced";
+            tapping-term-ms = <HM_TAPPING_TERM_FAST>;
+            quick-tap-ms = <175>;
+            require-prior-idle-ms = <HM_PRIOR_IDLE>;
+
+            // Only resolve as "hold" if the next key is on the opposite
+            // hand or a thumb key
+            hold-trigger-key-positions = <KEYS_L KEYS_T>;
+        };
 
         // Positional Homerow mods for shift
         // Use faster tapping term and disable some features that may
