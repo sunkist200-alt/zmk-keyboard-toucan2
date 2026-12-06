@@ -29,6 +29,6 @@ manifest:
       revision: main
     - name: zmk-auto-layer
       remote: urob
-      revision: main
+      revision: cf52cce16cf798b116b380fc13dfd36b3a998de6
   self:
     path: config
