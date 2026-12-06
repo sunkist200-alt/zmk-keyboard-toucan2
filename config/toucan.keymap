@@ -55,7 +55,7 @@
                                                 &lt_num_word NUM NUM  &mo 2  &mt LEFT_CONTROL RET    &kp LEFT_SHIFT  &hm_lt_r 1 SPACE  &mo 1
             >;
         };
-
+ 
         symbol {
             display-name = "SYM";
             bindings = <
