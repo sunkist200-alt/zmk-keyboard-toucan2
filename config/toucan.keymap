@@ -55,29 +55,29 @@
                                                 &lt_num_word NUM NUM  &mo 2  &mt LEFT_CONTROL RET    &kp LEFT_SHIFT  &hm_lt_r 1 SPACE  &mo 1
             >;
         };
- 
+
         symbol {
             display-name = "SYM";
             bindings = <
-&kp TILDE  &kp GRAVE      &kp LESS_THAN  &kp GREATER_THAN  &kp DOUBLE_QUOTES  &kp SQT          &kp LS(AMPS)   &kp LS(UNDER)  &kp LBKT      &kp RBKT      &kp LS(PRCNT)  &trans
-&kp TAB    &kp LS(EXCL)   &kp MINUS      &kp LS(PLUS)      &kp EQUAL          &kp RS(POUND)    &kp LS(PIPE)   &kp LS(QMARK)  &kp LS(LPAR)  &kp LS(RPAR)  &kp LS(COLON)  &kp LS(COLON)
-&none      &kp LS(CARET)  &kp FSLH       &kp LS(STAR)      &kp BSLH           &kp LS(DLLR)     &kp LS(TILDE)  &trans         &kp LS(LBRC)  &kp LS(RBRC)  &kp LS(AT)     &kp FSLH
-                                         &trans            &trans             &trans           &trans         &trans         &trans
+&kp TILDE  &kp GRAVE  &kp LESS_THAN  &kp GREATER_THAN  &kp DOUBLE_QUOTES  &kp SQT       &kp AMPERSAND  &kp UNDER     &kp LBKT              &kp RBKT               &kp PRCNT  &trans
+&kp TAB    &kp EXCL   &kp MINUS      &kp PLUS          &kp EQUAL          &kp POUND     &kp PIPE       &kp QUESTION  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp AT     &kp LS(COLON)
+&none      &kp CARET  &kp FSLH       &kp STAR          &kp BSLH           &kp DOLLAR    &kp TILDE      &trans        &kp LEFT_BRACE        &kp RIGHT_BRACE        &kp COLON  &kp FSLH
+                                     &trans            &trans             &trans        &trans         &trans        &trans
             >;
         };
 
         NavNum {
             display-name = "NAV";
             bindings = <
-&studio_unlock  &trans  &kp PG_UP  &kp UP    &kp HOME   &trans    &trans  &kp N7         &kp N8  &kp N9  &trans   &trans
-&trans          &trans  &kp LEFT   &kp DOWN  &kp RIGHT  &trans    &trans  &kp N4         &kp N5  &kp N6  &kp RET  &trans
-&trans          &trans  &kp PG_DN  &trans    &kp END    &trans    &kp N0  &kp N1         &kp N2  &kp N3  &kp DOT  &kp EQUAL
-                                   &trans    &trans     &trans    &trans  &kp BACKSPACE  &trans
+&studio_unlock  &trans  &kp PG_UP  &kp UP    &kp HOME   &trans    &kp SLASH  &kp N7         &kp N8  &kp N9  &kp ASTRK  &trans
+&trans          &trans  &kp LEFT   &kp DOWN  &kp RIGHT  &trans    &kp MINUS  &kp N4         &kp N5  &kp N6  &kp PLUS   &kp RET
+&trans          &trans  &kp PG_DN  &trans    &kp END    &trans    &kp N0     &kp N1         &kp N2  &kp N3  &kp DOT    &kp EQUAL
+                                   &trans    &trans     &trans    &trans     &kp BACKSPACE  &trans
             >;
         };
 
         nav {
-            display-name = "NAV";
+            display-name = "NAV2";
             bindings = <
 &kp TAB     &kp N1          &kp N2        &kp N3        &kp N4        &kp N5          &kp N6    &kp N7    &kp N8    &kp N9     &kp N0  &kp BSPC
 &bt BT_CLR  &bt BT_SEL 0    &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4    &kp LEFT  &kp DOWN  &kp UP    &kp RIGHT  &trans  &trans
@@ -87,7 +87,7 @@
         };
 
         sym {
-            display-name = "SYM";
+            display-name = "SYM2";
             bindings = <
 &kp TAB    &kp EXCL  &kp AT  &kp HASH  &kp DLLR  &kp PRCNT    &kp CARET  &kp AMPS   &kp KP_MULTIPLY  &kp LPAR  &kp RPAR  &kp BSPC
 &kp LCTRL  &trans    &trans  &trans    &trans    &trans       &kp MINUS  &kp EQUAL  &kp LBKT         &kp RBKT  &kp BSLH  &kp GRAVE
