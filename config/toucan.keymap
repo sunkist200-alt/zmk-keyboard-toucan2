@@ -56,6 +56,15 @@
         };
     };
 
+    macros {
+        SelectLine: SelectLine {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp HOME &kp LS(END)>;
+            label = "SELECTLINE";
+        };
+    };
+
     keymap {
         compatible = "zmk,keymap";
 
@@ -65,7 +74,7 @@
 &kp ESCAPE  &kp Q             &kp W             &kp F                 &kp P  &kp B                   &kp J           &kp L             &kp U                  &kp Y              &kp DEL   &kp BSPC
 &kp TAB     &hm_l LEFT_WIN A  &hm_l LEFT_ALT R  &hm_l LEFT_CONTROL S  &kp T  &kp G                   &kp M           &kp N             &hm_r RIGHT_CONTROL E  &hm_r RIGHT_ALT I  &kp O     &kp SLASH
 &kp LSHFT   &kp Z             &kp X             &kp C                 &kp D  &kp V                   &kp K           &kp H             &kp COMMA              &kp DOT            &kp SEMI  &kp BACKSLASH
-                                                &lt_num_word NUM NUM  &mo 2  &mt LEFT_CONTROL RET    &kp LEFT_SHIFT  &hm_lt_r 1 SPACE  &mo 1
+                                                &lt_num_word NUM NUM  &mo 2  &mt LEFT_CONTROL RET    &kp LEFT_SHIFT  &hm_lt_r 1 SPACE  &sl 3
             >;
         };
 
@@ -82,10 +91,10 @@
         NavNum {
             display-name = "NAV";
             bindings = <
-&studio_unlock  &trans  &kp PG_UP  &kp UP    &kp HOME   &trans           &kp SLASH  &kp N7         &kp N8  &kp N9  &kp ASTRK  &trans
-&trans          &trans  &kp LEFT   &kp DOWN  &kp RIGHT  &kp LC(MINUS)    &kp MINUS  &kp N4         &kp N5  &kp N6  &kp PLUS   &kp RET
-&trans          &trans  &kp PG_DN  &trans    &kp END    &trans           &kp N0     &kp N1         &kp N2  &kp N3  &kp DOT    &kp EQUAL
-                                   &trans    &trans     &trans           &trans     &kp BACKSPACE  &trans
+&studio_unlock  &trans  &kp PG_UP  &kp UP       &kp HOME   &trans           &kp SLASH  &kp N7         &kp N8  &kp N9  &kp ASTRK  &trans
+&trans          &trans  &kp LEFT   &kp DOWN     &kp RIGHT  &kp LC(MINUS)    &kp MINUS  &kp N4         &kp N5  &kp N6  &kp PLUS   &kp RET
+&trans          &trans  &kp PG_DN  &SelectLine  &kp END    &trans           &kp N0     &kp N1         &kp N2  &kp N3  &kp DOT    &kp EQUAL
+                                   &trans       &trans     &trans           &trans     &kp BACKSPACE  &trans
             >;
         };
 
