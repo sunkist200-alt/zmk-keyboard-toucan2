@@ -6,6 +6,18 @@
 
     behaviors {
 
+        // Usage: &lt_fast 1 SPACE   (tap = SPACE, hold = layer 1)
+        lt_spc: layer_tap_space {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            bindings = <&mo>, <&kp>;
+
+            flavor = "balanced";
+            tapping-term-ms = <150>;
+            quick-tap-ms = <175>;   // tap then hold quickly = repeat space
+        };
+    
+
         #ifdef HAS_UROB
             num_word: num_word {
                 compatible = "zmk,behavior-auto-layer";
