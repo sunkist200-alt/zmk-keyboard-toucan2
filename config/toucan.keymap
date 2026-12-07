@@ -46,11 +46,13 @@
         BrowserBack {
             bindings = <&kp LA(LEFT_ARROW)>;
             key-positions = <15 14>;
+            layers = <2>;
         };
 
         BrowserForward {
             bindings = <&kp LA(RIGHT_ARROW)>;
             key-positions = <15 16>;
+            layers = <2>;
         };
     };
 
