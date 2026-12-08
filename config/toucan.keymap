@@ -9,10 +9,8 @@
 #define SYMBOL 1
 #define NUM    2   // the "NavNum" layer
 #define FUNC   3
-#define NAV    4
-#define SYM    5
-#define ADJ    6
-#define MOUSE  7
+#define MOUSE  4
+#define NAV    5
 #define KEYS_L LT0 LT1 LT2 LT3 LT4 LM0 LM1 LM2 LM3 LM4 LB0 LB1 LB2 LB3 LB4
 #define KEYS_R RT0 RT1 RT2 RT3 RT4 RM0 RM1 RM2 RM3 RM4 RB0 RB1 RB2 RB3 RB4
 #define KEYS_T LH2 LH1 LH0 RH0 RH1 RH2
@@ -30,8 +28,8 @@
         compatible = "zmk,conditional-layers";
 
         tri_layer {
-            if-layers = <4 5>;
-            then-layer = <6>;
+            if-layers = <SYMBOL NUM>;
+            then-layer = <FUNC>;
         };
     };
 
@@ -39,7 +37,7 @@
         compatible = "zmk,combos";
 
         Bluetooth {
-            bindings = <&mo 4>;
+            bindings = <&mo 5>;
             key-positions = <36 41>;
         };
 
@@ -71,7 +69,7 @@
         base {
             display-name = "BASE";
             bindings = <
-&kp ESCAPE  &kp Q             &kp W             &kp F                 &kp P  &kp B                   &kp J           &kp L             &kp U                  &kp Y              &kp DEL   &kp BSPC
+&kp ESCAPE  &kp Q             &kp W             &kp F                 &kp P  &kp B                   &kp J           &kp L             &kp U                  &kp Y              &kp APOS  &kp MINUS
 &kp TAB     &hm_l LEFT_WIN A  &hm_l LEFT_ALT R  &hm_l LEFT_CONTROL S  &kp T  &kp G                   &kp M           &kp N             &hm_r RIGHT_CONTROL E  &hm_r RIGHT_ALT I  &kp O     &kp SLASH
 &kp LSHFT   &kp Z             &kp X             &kp C                 &kp D  &kp V                   &kp K           &kp H             &kp COMMA              &kp DOT            &kp SEMI  &kp BACKSLASH
                                                 &lt_num_word NUM NUM  &mo 2  &mt LEFT_CONTROL RET    &kp LEFT_SHIFT  &lt_fast 1 SPACE  &sl 3
@@ -91,49 +89,19 @@
         NavNum {
             display-name = "NAV";
             bindings = <
-&studio_unlock  &trans  &kp PG_UP  &kp UP       &kp HOME   &trans           &kp SLASH  &kp N7         &kp N8  &kp N9  &kp ASTRK  &trans
-&trans          &trans  &kp LEFT   &kp DOWN     &kp RIGHT  &kp LC(MINUS)    &kp MINUS  &kp N4         &kp N5  &kp N6  &kp PLUS   &kp RET
-&trans          &trans  &kp PG_DN  &SelectLine  &kp END    &trans           &kp N0     &kp N1         &kp N2  &kp N3  &kp DOT    &kp EQUAL
-                                   &trans       &trans     &trans           &trans     &kp BACKSPACE  &trans
+&studio_unlock  &trans  &kp PG_UP  &kp UP       &kp HOME   &trans           &kp SLASH  &kp N7         &kp N8   &kp N9  &kp ASTRK  &trans
+&trans          &trans  &kp LEFT   &kp DOWN     &kp RIGHT  &kp LC(MINUS)    &kp MINUS  &kp N4         &kp N5   &kp N6  &kp PLUS   &kp RET
+&trans          &trans  &kp PG_DN  &SelectLine  &kp END    &trans           &kp N0     &kp N1         &kp N2   &kp N3  &kp DOT    &kp EQUAL
+                                   &trans       &trans     &trans           &trans     &kp BACKSPACE  &kp DEL
             >;
         };
 
         Func {
             bindings = <
-&trans  &trans  &trans  &trans  &trans  &trans    &kp F12  &kp F7  &kp F8  &kp F9  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &kp F11  &kp F4  &kp F5  &kp F6  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &kp F10  &kp F1  &kp F2  &kp F3  &trans  &trans
-                        &trans  &trans  &trans    &trans   &trans  &trans
-            >;
-        };
-
-        nav {
-            display-name = "BT";
-            bindings = <
-&kp TAB     &kp N1          &kp N2        &kp N3        &kp N4        &kp N5          &kp N6    &kp N7    &kp N8    &kp N9     &kp N0  &kp BSPC
-&bt BT_CLR  &bt BT_SEL 0    &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4    &kp LEFT  &kp DOWN  &kp UP    &kp RIGHT  &trans  &trans
-&kp LSHFT   &studio_unlock  &trans        &trans        &trans        &trans          &trans    &trans    &trans    &trans     &trans  &trans
-                                          &kp LGUI      &trans        &kp SPACE       &kp RET   &trans    &kp RALT
-            >;
-        };
-
-        sym {
-            display-name = "SYM2";
-            bindings = <
-&kp TAB    &kp EXCL  &kp AT  &kp HASH  &kp DLLR  &kp PRCNT    &kp CARET  &kp AMPS   &kp KP_MULTIPLY  &kp LPAR  &kp RPAR  &kp BSPC
-&kp LCTRL  &trans    &trans  &trans    &trans    &trans       &kp MINUS  &kp EQUAL  &kp LBKT         &kp RBKT  &kp BSLH  &kp GRAVE
-&kp LSHFT  &trans    &trans  &trans    &trans    &trans       &kp UNDER  &kp PLUS   &kp LBRC         &kp RBRC  &kp PIPE  &kp TILDE
-                             &kp LGUI  &trans    &kp SPACE    &kp RET    &trans     &kp RALT
-            >;
-        };
-
-        adj {
-            display-name = "ADJ";
-            bindings = <
-&mo 0      &trans  &kp F7  &kp F8    &kp F9  &kp F12      &kp C_VOL_DN  &kp C_MUTE  &kp C_VOL_UP  &trans  &trans  &kp BSPC
-&kp LCTRL  &trans  &kp F4  &kp F5    &kp F6  &kp F11      &trans        &trans      &trans        &trans  &trans  &trans
-&bt LSHFT  &trans  &kp F1  &kp F2    &kp F3  &kp F10      &trans        &trans      &trans        &trans  &trans  &trans
-                           &kp LGUI  &mo 4   &kp SPACE    &kp RET       &mo 5       &kp RALT
+&bt BT_CLR      &trans        &trans        &trans        &trans        &trans          &kp F12  &kp F7  &kp F8  &kp F9  &trans  &trans
+&trans          &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4    &kp F11  &kp F4  &kp F5  &kp F6  &trans  &trans
+&studio_unlock  &trans        &kp C_VOL_DN  &kp C_MUTE    &kp C_VOL_UP  &trans          &kp F10  &kp F1  &kp F2  &kp F3  &trans  &trans
+                                            &trans        &trans        &trans          &trans   &trans  &trans
             >;
         };
 
@@ -144,6 +112,16 @@
 &trans  &trans  &trans  &trans     &trans     &trans       &trans     &trans     &trans     &trans  &trans  &trans
 &trans  &trans  &trans  &trans     &trans     &trans       &trans     &trans     &trans     &trans  &trans  &trans
                         &mkp MCLK  &mkp LCLK  &mkp RCLK    &mkp LCLK  &mkp RCLK  &mkp MCLK
+            >;
+        };
+
+        nav {
+            display-name = "BT";
+            bindings = <
+&kp TAB     &kp N1          &kp N2        &kp N3        &kp N4        &kp N5          &kp N6    &kp N7    &kp N8    &kp N9     &kp N0  &kp BSPC
+&bt BT_CLR  &bt BT_SEL 0    &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4    &kp LEFT  &kp DOWN  &kp UP    &kp RIGHT  &trans  &trans
+&kp LSHFT   &studio_unlock  &trans        &trans        &trans        &trans          &trans    &trans    &trans    &trans     &trans  &trans
+                                          &kp LGUI      &trans        &kp SPACE       &kp RET   &trans    &kp RALT
             >;
         };
     };
