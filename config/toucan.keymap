@@ -52,6 +52,35 @@
             key-positions = <15 16>;
             layers = <2>;
         };
+
+        // Navigate backward: Ctrl+-
+        combo_nav_back {
+            //timeout-ms = <40>;
+            key-positions = <26 27>;
+            bindings = <&kp LC(MINUS)>;
+        };
+
+        // Navigate forward: Ctrl+Shift+-
+        combo_nav_fwd {
+            //timeout-ms = <40>;
+            key-positions = <27 28>;
+            bindings = <&kp LC(LS(MINUS))>;
+        };
+
+        // VS-To Definition: F12
+        combo_nav_back {
+            //timeout-ms = <40>;
+            key-positions = <25 26>;
+            bindings = <&kp F12>;
+        };
+
+        // VS-To Implementation: Ctrl+F12
+        combo_nav_fwd {
+            //timeout-ms = <40>;
+            key-positions = <28 29>;
+            bindings = <&kp LC(F12)>;
+        };
+
     };
 
     macros {
