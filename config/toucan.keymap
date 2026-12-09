@@ -10,7 +10,7 @@
 #define NUM    2   // the "NavNum" layer
 #define FUNC   3
 #define MOUSE  4
-#define NAV    5
+#define VS     5   // Visual Studio layer (hold right outer thumb)
 #define KEYS_L LT0 LT1 LT2 LT3 LT4 LM0 LM1 LM2 LM3 LM4 LB0 LB1 LB2 LB3 LB4
 #define KEYS_R RT0 RT1 RT2 RT3 RT4 RM0 RM1 RM2 RM3 RM4 RB0 RB1 RB2 RB3 RB4
 #define KEYS_T LH2 LH1 LH0 RH0 RH1 RH2
@@ -36,68 +36,60 @@
     combos {
         compatible = "zmk,combos";
 
-        Bluetooth {
-            bindings = <&mo 5>;
-            key-positions = <36 41>;
+        // Both shifts together (left pinky + right thumb): caps word
+        caps_word_combo {
+            key-positions = <24 39>;
+            bindings = <&caps_word>;
         };
 
-        Find_all {
-            bindings = <&kp LC(LS(F))>;
-            key-positions = <2 3 4>;
-        };
-
+        // Browser back/forward on the arrow cluster (NUM layer).
+        // These sit on the arrow keys: if you misfire when rolling Down->Left, delete them.
         BrowserBack {
             bindings = <&kp LA(LEFT_ARROW)>;
             key-positions = <15 14>;
-            layers = <2>;
+            layers = <NUM>;
         };
 
         BrowserForward {
             bindings = <&kp LA(RIGHT_ARROW)>;
             key-positions = <15 16>;
-            layers = <2>;
-        };
-
-        // Navigate backward: Ctrl+-
-        combo_nav_back {
-            //timeout-ms = <40>;
-            key-positions = <26 27>;
-            bindings = <&kp LC(MINUS)>;
-            layers = <2>;
-        };
-
-        // Navigate forward: Ctrl+Shift+-
-        combo_nav_fwd {
-            //timeout-ms = <40>;
-            key-positions = <27 28>;
-            bindings = <&kp LC(LS(MINUS))>;
-            layers = <2>;
-        };
-
-        // VS-To Definition: F12
-        combo_vs_to_def {
-            //timeout-ms = <40>;
-            key-positions = <25 26>;
-            bindings = <&kp F12>;
-            layers = <2>;
-        };
-
-        // VS-To Implementation: Ctrl+F12
-        combo_ns_to_imp {
-            //timeout-ms = <40>;
-            key-positions = <28 29>;
-            bindings = <&kp LC(F12)>;
-            layers = <2>;
+            layers = <NUM>;
         };
 
     };
 
     macros {
+        // End then Shift+Home is deterministic (Home toggles between col 0 and first non-blank in VS)
         SelectLine: SelectLine {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&kp HOME &kp LS(END)>;
+            bindings = <&kp END &kp LS(HOME)>;
             label = "SELECTLINE";
+        };
+
+        // Visual Studio chords
+        vs_rename: vs_rename {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LC(R) &kp LC(R)>;
+        };
+
+        vs_comment: vs_comment {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LC(K) &kp LC(C)>;
+        };
+
+        vs_uncomment: vs_uncomment {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LC(K) &kp LC(U)>;
+        };
+
+        vs_format: vs_format {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LC(K) &kp LC(D)>;
         };
     };
 
@@ -107,10 +99,10 @@
         base {
             display-name = "BASE";
             bindings = <
-&kp ESCAPE  &kp Q             &kp W             &kp F                 &kp P  &kp B                   &kp J           &kp L             &kp U                  &kp Y              &kp APOS  &kp MINUS
-&kp TAB     &hm_l LEFT_WIN A  &hm_l LEFT_ALT R  &hm_l LEFT_CONTROL S  &kp T  &kp G                   &kp M           &kp N             &hm_r RIGHT_CONTROL E  &hm_r RIGHT_ALT I  &kp O     &kp SLASH
-&kp LSHFT   &kp Z             &kp X             &kp C                 &kp D  &kp V                   &kp K           &kp H             &kp COMMA              &kp DOT            &kp SEMI  &kp BACKSLASH
-                                                &lt_num_word NUM NUM  &mo 2  &mt LEFT_CONTROL RET    &kp LEFT_SHIFT  &lt_fast 1 SPACE  &sl 3
+&kp ESCAPE  &kp Q             &kp W             &kp F                 &kp P  &kp B                   &kp J           &kp L                  &kp U                  &kp Y              &kp APOS  &kp MINUS
+&kp TAB     &hm_l LEFT_WIN A  &hm_l LEFT_ALT R  &hm_l LEFT_CONTROL S  &kp T  &kp G                   &kp M           &kp N                  &hm_r RIGHT_CONTROL E  &hm_r RIGHT_ALT I  &kp O     &kp SLASH
+&kp LSHFT   &kp Z             &kp X             &kp C                 &kp D  &kp V                   &kp K           &kp H                  &kp COMMA              &kp DOT            &kp SEMI  &kp BACKSLASH
+                                                &num_word NUM         &lt_fast NUM BSPC  &hm LEFT_CONTROL RET    &kp LEFT_SHIFT  &lt_fast SYMBOL SPACE  &mo VS
             >;
         };
 
@@ -118,7 +110,7 @@
             display-name = "SYM";
             bindings = <
 &kp TILDE  &kp GRAVE  &kp LESS_THAN  &kp GREATER_THAN  &kp DOUBLE_QUOTES  &kp SQT       &kp AMPERSAND  &kp UNDER     &kp LBKT              &kp RBKT               &kp PRCNT  &trans
-&kp TAB    &kp EXCL   &kp MINUS      &kp PLUS          &kp EQUAL          &kp POUND     &kp PIPE       &kp QUESTION  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp AT     &kp LS(COLON)
+&kp TAB    &kp EXCL   &kp MINUS      &kp PLUS          &kp EQUAL          &kp POUND     &kp PIPE       &kp QUESTION  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp SEMI   &kp AT
 &none      &kp CARET  &kp FSLH       &kp STAR          &kp BSLH           &kp DOLLAR    &kp TILDE      &trans        &kp LEFT_BRACE        &kp RIGHT_BRACE        &kp COLON  &kp FSLH
                                      &trans            &trans             &trans        &trans         &trans        &trans
             >;
@@ -128,13 +120,14 @@
             display-name = "NAV";
             bindings = <
 &studio_unlock  &trans  &kp PG_UP  &kp UP       &kp HOME   &trans           &kp SLASH  &kp N7         &kp N8   &kp N9  &kp ASTRK  &trans
-&trans          &trans  &kp LEFT   &kp DOWN     &kp RIGHT  &kp LC(MINUS)    &kp MINUS  &kp N4         &kp N5   &kp N6  &kp PLUS   &kp RET
+&trans          &kp LC(LEFT)  &kp LEFT   &kp DOWN     &kp RIGHT  &kp LC(RIGHT)    &kp MINUS  &kp N4         &kp N5   &kp N6  &kp PLUS   &kp RET
 &trans          &trans  &kp PG_DN  &SelectLine  &kp END    &trans           &kp N0     &kp N1         &kp N2   &kp N3  &kp DOT    &kp EQUAL
                                    &trans       &trans     &trans           &trans     &kp BACKSPACE  &kp DEL
             >;
         };
 
         Func {
+            display-name = "FUNC";
             bindings = <
 &bt BT_CLR      &trans        &trans        &trans        &trans        &trans          &kp F12  &kp F7  &kp F8  &kp F9  &trans  &trans
 &trans          &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4    &kp F11  &kp F4  &kp F5  &kp F6  &trans  &trans
@@ -153,13 +146,13 @@
             >;
         };
 
-        nav {
-            display-name = "BT";
+        vs {
+            display-name = "VS";
             bindings = <
-&kp TAB     &kp N1          &kp N2        &kp N3        &kp N4        &kp N5          &kp N6    &kp N7    &kp N8    &kp N9     &kp N0  &kp BSPC
-&bt BT_CLR  &bt BT_SEL 0    &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4    &kp LEFT  &kp DOWN  &kp UP    &kp RIGHT  &trans  &trans
-&kp LSHFT   &studio_unlock  &trans        &trans        &trans        &trans          &trans    &trans    &trans    &trans     &trans  &trans
-                                          &kp LGUI      &trans        &kp SPACE       &kp RET   &trans    &kp RALT
+&trans  &kp LC(LS(F))  &kp LC(T)       &kp F12              &kp LC(F12)  &kp LS(F12)     &kp LS(F5)   &kp LC(LS(F5))  &kp F5       &kp LC(F5)        &kp LC(LS(B))  &trans
+&trans  &kp LA(F12)    &kp LC(MINUS)   &kp LC(LS(MINUS))    &kp LC(DOT)  &vs_rename      &kp LC(F10)  &kp F10         &kp F11      &kp LS(F11)       &kp F9         &trans
+&trans  &vs_comment    &vs_uncomment   &vs_format           &kp LC(TAB)  &kp LC(RBKT)    &kp LA(UP)   &kp LA(DOWN)    &kp LC(RET)  &kp LC(LS(RET))   &kp LC(LS(L))  &trans
+                                                            &trans       &trans  &trans  &trans       &trans          &trans
             >;
         };
     };
