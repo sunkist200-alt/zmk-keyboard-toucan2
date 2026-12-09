@@ -58,6 +58,7 @@
             //timeout-ms = <40>;
             key-positions = <26 27>;
             bindings = <&kp LC(MINUS)>;
+            layers = <2>;
         };
 
         // Navigate forward: Ctrl+Shift+-
@@ -65,20 +66,23 @@
             //timeout-ms = <40>;
             key-positions = <27 28>;
             bindings = <&kp LC(LS(MINUS))>;
+            layers = <2>;
         };
 
         // VS-To Definition: F12
-        combo_nav_back {
+        combo_vs_to_def {
             //timeout-ms = <40>;
             key-positions = <25 26>;
             bindings = <&kp F12>;
+            layers = <2>;
         };
 
         // VS-To Implementation: Ctrl+F12
-        combo_nav_fwd {
+        combo_ns_to_imp {
             //timeout-ms = <40>;
             key-positions = <28 29>;
             bindings = <&kp LC(F12)>;
+            layers = <2>;
         };
 
     };
