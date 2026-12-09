@@ -41,6 +41,11 @@
             key-positions = <36 41>;
         };
 
+        Find_all {
+            bindings = <&kp LC(LS(F))>;
+            key-positions = <2 3 4>;
+        };
+
         BrowserBack {
             bindings = <&kp LA(LEFT_ARROW)>;
             key-positions = <15 14>;
