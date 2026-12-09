@@ -12,7 +12,7 @@
             #binding-cells = <2>;
             bindings = <&mo>, <&kp>;
 
-            flavor = "balanced";
+            flavor = "tap-preferred";
             tapping-term-ms = <150>;
             quick-tap-ms = <175>;   // tap then hold quickly = repeat space
         };
