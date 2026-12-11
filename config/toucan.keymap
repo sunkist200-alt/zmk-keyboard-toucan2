@@ -57,7 +57,7 @@
         };
 
         combo_del_word {
-            key-positions = <18 19>;
+            key-positions = <19 20>;
             bindings = <&kp LC(BSPC)>;
             timeout-ms = <35>;
             require-prior-idle-ms = <150>;
